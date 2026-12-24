@@ -5,7 +5,6 @@
 
 use markov::Chain;
 
-/// Create a fresh, empty Markov chain.
 pub fn init_markov_model() -> Chain<String> {
     Chain::new()
 }

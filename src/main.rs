@@ -21,15 +21,11 @@ use tracing_subscriber::{fmt, prelude::*, EnvFilter};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    // ── Logging setup ────────────────────────────────────────────
-
-    // Ensure the log directory exists
     let log_directory = "log";
     if !Path::new(log_directory).exists() {
         std::fs::create_dir_all(log_directory)?;
     }
 
-    // Set up tracing with file and console output
     let file_appender = tracing_appender::rolling::daily(log_directory, "general.log");
     let (non_blocking, _guard) = tracing_appender::non_blocking(file_appender);
 
@@ -44,9 +40,6 @@ async fn main() -> Result<()> {
     info!("NEW EXECUTION OF APPLICATION");
     println!("Mastodon Markov Bot started.");
 
-    // ── Environment ──────────────────────────────────────────────
-
-    // Load environment variables
     dotenv().ok();
 
     let mastodon_base_url = env::var("MASTODON_BASE_URL").context("MASTODON_BASE_URL not set")?;
@@ -68,8 +61,6 @@ async fn main() -> Result<()> {
 
     let mut markov_chain = markov::Chain::new();
 
-    // ── Main loop ────────────────────────────────────────────────
-    //
     // Each iteration: fetch source posts, rebuild the chain, generate
     // one post, publish it, then sleep until the next scheduled refresh.
 
@@ -78,7 +69,6 @@ async fn main() -> Result<()> {
         let refresh_interval = time::calculate_refresh_interval();
         let next_refresh = time::calculate_next_refresh(current_time, refresh_interval);
 
-        // Fetch and refresh
         let posts = mastodon_client::fetch_account_posts(
             &mastodon_api,
             &source_account,
@@ -91,7 +81,6 @@ async fn main() -> Result<()> {
 
         let generated_text = markov_chain.generate_str();
 
-        // Post
         info!("Generated text: {}", generated_text);
         println!("Generated text: {}", generated_text);
 

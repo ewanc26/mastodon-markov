@@ -8,8 +8,6 @@ use rand::RngExt;
 use tokio::time::sleep;
 use tracing::warn;
 
-// ── Interval calculation ──────────────────────────────────────────
-
 /// Pick a randomised refresh interval in seconds.
 ///
 /// Range: 30 minutes to 3 hours. The jitter means the bot doesn't
@@ -26,8 +24,6 @@ pub fn calculate_next_refresh(
 ) -> DateTime<Local> {
     current_time + Duration::seconds(refresh_interval)
 }
-
-// ── Sleep until scheduled time ────────────────────────────────────
 
 /// Block (async) until `next_refresh` arrives.
 ///

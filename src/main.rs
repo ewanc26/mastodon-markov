@@ -46,7 +46,7 @@ async fn main() -> Result<()> {
     let mastodon_access_token =
         env::var("MASTODON_ACCESS_TOKEN").context("MASTODON_ACCESS_TOKEN not set")?;
 
-    let mastodon_api = mastodon_client::init_mastodon(&mastodon_base_url, &mastodon_access_token);
+    let mastodon_api = mastodon_client::init_mastodon(&mastodon_base_url, &mastodon_access_token)?;
 
     let destination_base_url = env::var("DESTINATION_MASTODON_BASE_URL")
         .context("DESTINATION_MASTODON_BASE_URL not set")?;
@@ -54,7 +54,7 @@ async fn main() -> Result<()> {
         .context("DESTINATION_MASTODON_ACCESS_TOKEN not set")?;
 
     let destination_api =
-        mastodon_client::init_mastodon(&destination_base_url, &destination_access_token);
+        mastodon_client::init_mastodon(&destination_base_url, &destination_access_token)?;
 
     let source_account =
         env::var("SOURCE_MASTODON_ACCOUNT_ID").context("SOURCE_MASTODON_ACCOUNT_ID not set")?;

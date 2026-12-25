@@ -8,7 +8,7 @@ A Rust tool to create and post Markov chain-generated content to a Mastodon acco
 
 ## Requirements
 
-- Rust 1.85+ (Cargo)
+- Rust 1.89+ (Cargo)
 
 ## Installation
 
